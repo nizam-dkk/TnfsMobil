@@ -1,0 +1,48 @@
+ ZX Vault (TnfsMobil) — Proje Analiz ve Planlama Dokümanı
+
+ 1. Uygulama Fikri ve Amacı
+ZX Vault, retro bilgisayar (ZX Spectrum) kullanıcılarının fiziksel kaset veya bilgisayar bağımlılığı olmadan `.tap` ve `.sna` uzantılı dosyalarını (maks. 128KB) doğrudan Android telefonlarından bulut/Spectranet sunucusuna yüklemesini, takip etmesini ve yönetmesini sağlar. **Çözdüğü problem:** Eski donanımlarla güncel mobil cihazlar arasındaki dosya transferinin karmaşık ve masaüstü odaklı olması.
+
+2. Hedef Kullanıcı Kitlesi
+- ZX Spectrum ve Spectranet donanımı kullanan retro bilgisayar meraklıları
+- Hareket halinde, tek elle ve düşük ışıklı ortamlarda (ör. gece kulübü/etkinlik/ev ortamı) hızlı dosya kontrolü yapan mobil kullanıcılar (bu nedenle koyu gece mavisi `#0F172A` tema tercih edilmiştir)
+
+ 3. Kullanıcı Senaryoları (User Stories)
+- Bir kullanıcı olarak, sunucunun çevrimiçi olup olmadığını ve bağlantı komutunu (`speccy connect zx.tr:80`) tek tıkla kopyalamak istiyorum.
+- Bir kullanıcı olarak, Google hesabımla hızlıca giriş yapıp kişisel kasa (Vault) alanıma erişmek istiyorum.
+- Bir kullanıcı olarak, telefonumdan `.tap` veya `.sna` dosyası seçip yüklemek ve hatalı format/boyut uyarısı almak istiyorum.
+- Bir kullanıcı olarak, aktif dosyalarımın silinmesine kaç gün kaldığını renk kodlu etiketlerle görmek, gerektiğinde indirmek veya silmek istiyorum.
+- Bir kullanıcı olarak, ayarlar ekranından bildirim tercihlerimi yönetmek ve yerel önbelleği temizlemek istiyorum.
+
+4. Gereksinim Analizi
+
+ Veri Gereksinimleri
+- Kullanıcı oturumu: Anonim/OAuth token simülasyonu, hesap durumu
+- Dosya meta verisi: Dosya adı, uzantı (`.tap` / `.sna`), dosya boyutu (`<= 128KB`), yüklenme tarihi, kalan gün sayısı (`60 gün` otomatik temizleme süresi)
+- Sunucu verisi: Sunucu durumu (`Online/Offline`), günlük aktif dosya sayısı, ağ trafiği ve depolama kullanımı
+
+ İşlevsel (Functional) Gereksinimler
+- Google ile giriş/çıkış akışı
+- Dosya uzantısı ve boyut doğrulaması (`.tap`, `.sna`, maks. 128KB)
+- Aktif dosya listeleme, arama, filtreleme, indirme ve silme
+- Sunucu bağlantı komutunu panoya kopyalama
+
+ İşlevsel Olmayan (Non-Functional) Gereksinimler
+- Platform: Android 14 (API 34+) uyumluluğu
+- Performans: Liste yüklemelerinde hızlı tepki, düşük bellek tüketimi
+- Kullanılabilirlik: Koyu tema ile göz yormayan kontrast, alt navigasyonda 3 net sekme (`Home`, `Vault`, `Settings`), tek elle kullanıma uygun buton boyutları
+- **Güvenlik:** Yetkisiz dosya yüklemesini önleme, public repoda kişisel veri tutmama
+
+ Mobil Cihaz Donanım / Yazılım Özellikleri
+- Yerel Depolama (Storage Access Framework): `.tap` ve `.sna` dosyalarını cihazdan seçmek için
+- Pano (Clipboard API): `speccy connect zx.tr:80` komutunu tek tıkla kopyalamak için
+- Bildirimler (Notifications API): 60 günlük otomatik silme (auto-purge) hatırlatmaları için
+- Ağ Erişimi (Internet Permission): Sunucu durumu kontrolü ve dosya transferi için
+
+ 5. Proje Kapsamı ve MVP (Minimum Viable Product)
+İlk çalışan sürümde (MVP) yalnızca çekirdek akışlar yer alır:
+1. Sunucu durumu görüntüleme ve `speccy connect zx.tr:80` kopyalama
+2. Giriş simülasyonu ve Vault ekranına geçiş
+3. `.tap` / `.sna` dosya seçimi, doğrulama ve aktif dosya listesine ekleme/silme
+4. Kalan gün rozeti (`36 days` turuncu, `38–46 days` camgöbeği, `57 days` yeşil)
+5. Temel ayarlar ekranı (bildirim aç/kapa, önbellek temizle, çıkış yap)
